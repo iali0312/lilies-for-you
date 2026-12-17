@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lilies, for you</title>
-<meta name="claude:search" content="An animated 3D bouquet of pink lilies wrapped in ivory and sage paper and tied with a rose ribbon, drawn from thousands of small letters that spell I love you in dozens of languages. It opens with a tap, with or without music; the letters gather like dust into stems, buds, blooms and wrapping, then each language lights up in turn. Drag to turn it and pinch or scroll to zoom. A text-art or particle-art flower gift page.">
+<title>Lilies, for a flower</title>
+<meta name="claude:search" content="An animated 3D bouquet of pink lilies wrapped in ivory and sage paper and tied with a rose ribbon, drawn from thousands of small letters taken from old poems about lilies, roses and love by Campion, Blake, Herrick, Rossetti and Mir Taqi Mir. It opens with a tap, with or without music; the letters gather like dust into stems, buds, blooms and wrapping, then each verse lights up in turn with its poet. Drag to turn it and pinch or scroll to zoom. A text-art or particle-art flower gift page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
@@ -32,20 +32,20 @@ h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:600}
 <canvas id="cv" aria-label="A rotating bouquet of pink lilies made of letters"></canvas>
 <div id="top">
   <div>
-    <h1 class="serif" id="ttl">Lilies, for you</h1>
-    <p id="lead">“I love you” in many languages, folded into one bouquet.</p>
+    <h1 class="serif" id="ttl">Lilies, for a flower</h1>
+    <p id="lead">Woven from lines poets wrote about lilies, roses and love.</p>
   </div>
   <div id="stats">
-    <div><b id="nPh">0</b><span>phrases woven</span></div>
-    <div><b id="nLg">0</b><span>languages</span></div>
+    <div><b id="nPh">0</b><span>lines woven</span></div>
+    <div><b id="nLg">0</b><span>poets</span></div>
   </div>
 </div>
 
 <style>
 #bot{position:fixed;left:0;right:0;bottom:0;display:grid;justify-items:center;gap:10px;padding:0 max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));pointer-events:none;text-align:center}
-#read{min-height:86px;display:grid;justify-items:center;align-content:end;transition:opacity .5s}
+#read{height:clamp(128px,17vh,150px);display:grid;justify-items:center;align-content:end;transition:opacity .5s}
 #read span{color:var(--mute);font-size:13px}
-#ph{font:600 clamp(24px,4.4vw,34px)/1.15 "Cormorant Garamond",Georgia,"Noto Sans",serif;font-style:italic;quotes:none;max-width:92vw;overflow-wrap:anywhere}
+#ph{font:600 clamp(19px,3.2vw,28px)/1.2 "Cormorant Garamond",Georgia,"Noto Nastaliq Urdu","Noto Sans",serif;font-style:italic;quotes:none;max-width:min(92vw,760px);white-space:pre-line;overflow-wrap:anywhere;margin:2px 0 4px}
 #lg{color:var(--pink);font-size:14px}
 #stg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:13px;color:rgba(248,233,239,.38)}
 #stg li{transition:color .4s}
@@ -67,13 +67,14 @@ body.wait #bot,body.wait #stats{visibility:hidden}
 #err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:var(--mute)}
 </style>
 <div id="bot">
-  <div id="read" style="opacity:0"><span>now reading</span><q id="ph">I love you</q><small id="lg">English</small></div>
-  <ol id="stg"><li>stems</li><li>buds</li><li>blooms</li><li>wrap</li><li>for you</li></ol>
+  <div id="read" style="opacity:0"><span>now reading</span><q id="ph">There is a garden in her face
+Where roses and white lilies grow</q><small id="lg">Thomas Campion</small></div>
+  <ol id="stg"><li>stems</li><li>buds</li><li>blooms</li><li>wrap</li><li>for a flower</li></ol>
   <nav><button id="bSkip" type="button">Skip intro</button><button id="bRe" type="button">Replay</button><button id="bMu" type="button" aria-pressed="false">Play music</button><button id="bFs" type="button">Full screen</button></nav>
   <p id="hint">Drag to turn · scroll or pinch to zoom · Space to replay</p>
 </div>
 <div id="gate">
-  <p class="serif" id="gT">For you</p>
+  <p class="serif" id="gT">For a flower</p>
   <small>Turn your sound up</small>
   <div><button id="gM" type="button">Open with music</button><button id="gQ" type="button">Open quietly</button></div>
 </div>
@@ -82,24 +83,14 @@ body.wait #bot,body.wait #stats{visibility:hidden}
 
 <script>
 {
-/* ---------- words: "I love you" per language (gender-neutral forms where a language marks gender) ---------- */
+/* ---------- verses woven into the bouquet: public-domain lines about lilies, roses and love ---------- */
 const PH=[
-["English","I love you"],["Urdu","مجھے تم سے محبت ہے"],["Hindi","मुझे तुमसे प्यार है"],["Arabic","أحبك"],["Persian","دوستت دارم"],
-["Pashto","زه تا سره مینه لرم"],["Turkish","Seni seviyorum"],["French","Je t’aime"],["Spanish","Te quiero"],["Portuguese","Eu te amo"],
-["Italian","Ti amo"],["German","Ich liebe dich"],["Dutch","Ik hou van jou"],["Swedish","Jag älskar dig"],["Norwegian","Jeg elsker deg"],
-["Danish","Jeg elsker dig"],["Finnish","Minä rakastan sinua"],["Icelandic","Ég elska þig"],["Polish","Kocham cię"],["Czech","Miluji tě"],
-["Slovak","Ľúbim ťa"],["Hungarian","Szeretlek"],["Romanian","Te iubesc"],["Russian","Я тебя люблю"],["Ukrainian","Я тебе кохаю"],
-["Bulgarian","Обичам те"],["Croatian","Volim te"],["Slovenian","Ljubim te"],["Greek","Σ’ αγαπώ"],["Albanian","Të dua"],
-["Lithuanian","Aš tave myliu"],["Latvian","Es tevi mīlu"],["Estonian","Ma armastan sind"],["Irish","Tá grá agam duit"],["Scottish Gaelic","Tha gaol agam ort"],
-["Welsh","Rwy’n dy garu di"],["Catalan","T’estimo"],["Basque","Maite zaitut"],["Luxembourgish","Ech hunn dech gär"],["Esperanto","Mi amas vin"],
-["Latin","Te amo"],["Mandarin","我爱你"],["Cantonese","我愛你"],["Japanese","愛してる"],["Korean","사랑해"],
-["Thai","ฉันรักคุณ"],["Vietnamese","Anh yêu em"],["Indonesian","Aku cinta kamu"],["Malay","Saya cintakan awak"],["Tagalog","Mahal kita"],
-["Bengali","আমি তোমাকে ভালোবাসি"],["Tamil","நான் உன்னை காதலிக்கிறேன்"],["Malayalam","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],["Telugu","నేను నిన్ను ప్రేమిస్తున్నాను"],["Kannada","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],
-["Marathi","माझं तुझ्यावर प्रेम आहे"],["Gujarati","હું તને પ્રેમ કરું છું"],["Nepali","म तिमीलाई माया गर्छु"],["Sinhala","මම ඔයාට ආදරෙයි"],["Khmer","ខ្ញុំស្រឡាញ់អ្នក"],
-["Burmese","ချစ်တယ်"],["Lao","ຂ້ອຍຮັກເຈົ້າ"],["Georgian","მიყვარხარ"],["Armenian","Սիրում եմ քեզ"],["Azerbaijani","Mən səni sevirəm"],
-["Uzbek","Men seni sevaman"],["Kazakh","Мен сені жақсы көремін"],["Mongolian","Би чамд хайртай"],["Swahili","Nakupenda"],["Zulu","Ngiyakuthanda"],
-["Afrikaans","Ek is lief vir jou"],["Yoruba","Mo nifẹ rẹ"],["Hawaiian","Aloha au iā ʻoe"],["Māori","Ka nui taku aroha ki a koe"],["Maltese","Inħobbok"],
-["Haitian Creole","Mwen renmen ou"]
+["Thomas Campion","There is a garden in her face\nWhere roses and white lilies grow"],
+["Mir Taqi Mir","نازکی اس کے لب کی کیا کہیے\nپنکھڑی اک گلاب کی سی ہے"],
+["William Blake","While the Lilly white shall in Love delight,\nNor a thorn, nor a threat, stain her beauty bright."],
+["Robert Herrick","Go, happy rose, and, interwove\nWith other flowers, bind my love."],
+["Mir Taqi Mir","پتا پتا بوٹا بوٹا حال ہمارا جانے ہے\nجانے نہ جانے گل ہی نہ جانے باغ تو سارا جانے ہے"],
+["Dante Gabriel Rossetti","Between the hands, between the brows,\nBetween the lips of Love-Lily"]
 ];
 
 const $=id=>document.getElementById(id);
@@ -280,15 +271,14 @@ const seg=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('und',{gr
 const split=s=>seg?Array.from(seg.segment(s),x=>x.segment):Array.from(s);
 const gIdx=new Map(),glyphs=[];
 const gid=c=>{if(!gIdx.has(c)){gIdx.set(c,glyphs.length);glyphs.push(c)}return gIdx.get(c)};
-const LC=PH.map(([,p])=>split(p).filter(c=>c.trim()&&!/^['’]$/.test(c)).map(gid));
+const LC=PH.map(([,p])=>split(p).filter(c=>c.trim()&&!/^\p{P}$/u.test(c)).map(gid));
 const heart=gid('♥');
 const G=new Float32Array(nPts),LGi=new Float32Array(nPts);let li=0,ci=0,woven=1;
 for(let i=0;i<nPts;i++){
   if(i>=nMain){G[i]=heart;LGi[i]=-9;continue}
   G[i]=LC[li][ci];LGi[i]=li;if(++ci>=LC[li].length){ci=0;li=(li+1)%LC.length;woven++}
 }
-$('nLg').textContent=PH.length;
-$('lead').textContent='“I love you” in '+PH.length+' languages, folded into one bouquet.';
+$('nLg').textContent=new Set(PH.map(x=>x[0])).size;
 
 /* ---------- WebGL ---------- */
 const gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true});
@@ -371,6 +361,7 @@ const open=withMusic=>{if(started)return;started=true;document.body.classList.re
   t0=performance.now();if(withMusic)play();else setMu(false);if(reduce)skip()};
 $('gM').onclick=()=>open(true);$('gQ').onclick=()=>open(false);
 $('bMu').onclick=()=>{if(mu.paused)play();else{mu.pause();setMu(false)}};
+mu.addEventListener('play',()=>setMu(true));mu.addEventListener('pause',()=>{if(!mu.dataset.r)setMu(false)});
 mu.addEventListener('error',()=>{$('bMu').hidden=true;$('gM').textContent='Open'});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!mu.paused){mu.pause();mu.dataset.r=1}}else if(mu.dataset.r){delete mu.dataset.r;play()}});
 const skip=()=>{t0=performance.now()-DUR*1000*1.05};
@@ -380,7 +371,7 @@ $('bFs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullsc
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button'))return;if(e.code==='Space'){e.preventDefault();replay()}else if(e.key==='Escape'){zoom=1;pitch=P0}});
 
 const stg=[...$('stg').children],cuts=[.14,.3,.5,.78];
-const PER=2.6;let last=performance.now();
+const PER=5.2;let last=performance.now();
 function draw(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   const T=started?Math.max(0,Math.min(1.05,(now-t0)/1000/DUR)):0;
